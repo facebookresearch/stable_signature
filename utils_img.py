@@ -49,7 +49,8 @@ def center_crop(x, scale):
         scale: target area scale 
     """
     scale = np.sqrt(scale)
-    new_edges_size = [int(s*scale) for s in x.shape[-2:]][::-1]
+    # x.shape[-2:] is (height, width); torchvision expects (height, width) order
+    new_edges_size = [int(s*scale) for s in x.shape[-2:]]
     return functional.center_crop(x, new_edges_size)
 
 def resize(x, scale):
@@ -59,7 +60,7 @@ def resize(x, scale):
         scale: target area scale 
     """
     scale = np.sqrt(scale)
-    new_edges_size = [int(s*scale) for s in x.shape[-2:]][::-1]
+    new_edges_size = [int(s*scale) for s in x.shape[-2:]]
     return functional.resize(x, new_edges_size)
 
 def rotate(x, angle):
